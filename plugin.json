@@ -1,7 +1,7 @@
 {
   "id": "studio3d",
   "kind": "plugin",
-  "version": "1.0.16",
+  "version": "1.0.17",
   "label": "3D AI Studio",
   "description": "3D AI Studio API \u2014 text/image-to-3D, image generation, miniature flow, and mesh tools (Tripo, TRELLIS, Tencent, convert/repair/optimize). Optional import into a running Blender session.",
   "min_app_version": "1.0.0",
