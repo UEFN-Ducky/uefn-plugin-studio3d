@@ -1,7 +1,7 @@
 {
   "id": "studio3d",
   "kind": "plugin",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "label": "3D AI Studio",
   "description": "3D AI Studio API \u2014 text/image-to-3D, image generation, miniature flow, and mesh tools (Tripo, TRELLIS, Tencent, convert/repair/optimize). Optional import into a running Blender session.",
   "min_app_version": "1.0.0",
@@ -64,6 +64,34 @@
       "plan_tools": [
         "studio3d_balance",
         "studio3d_status"
+      ]
+    },
+    "automations": {
+      "image_generators": [
+        {
+          "id": "gemini25flash",
+          "label": "Gemini 2.5 Flash Image",
+          "tool": "studio3d_image_gemini25flash",
+          "credits": 5
+        },
+        {
+          "id": "gemini31flash",
+          "label": "Gemini 3.1 Flash Image",
+          "tool": "studio3d_image_gemini31flash",
+          "credits": 7
+        },
+        {
+          "id": "gemini3pro",
+          "label": "Gemini 3 Pro Image",
+          "tool": "studio3d_image_gemini3pro",
+          "credits": 10
+        },
+        {
+          "id": "seedream",
+          "label": "SeeDream v5 Lite",
+          "tool": "studio3d_image_seedream",
+          "credits": 10
+        }
       ]
     }
   },
