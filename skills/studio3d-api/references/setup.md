@@ -1,3 +1,9 @@
+---
+description: "Set up 3D AI Studio in UEFN Ducky: create and paste the API key, test it, optional Blender import, and keeping the key safe"
+metadata:
+  label: "Setup"
+---
+
 # Setup — 3D AI Studio in UEFN-Ducky
 
 ## Prerequisites

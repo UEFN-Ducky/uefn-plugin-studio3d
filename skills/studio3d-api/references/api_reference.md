@@ -1,3 +1,9 @@
+---
+description: "3D AI Studio API through the studio3d_* tools: async submit and status, credit balance, downloads, 3D and image generation, miniature flow, Blender handoff"
+metadata:
+  label: "API reference"
+---
+
 # 3D AI Studio API reference (UEFN-Ducky MCP)
 
 Base URL used by the plugin: `https://api.3daistudio.com`  

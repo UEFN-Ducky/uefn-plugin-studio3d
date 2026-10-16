@@ -1,3 +1,9 @@
+---
+description: "3D AI Studio recipes: check balance, text to 3D into Blender, a figurine from a photo, image to 3D, generate then repair and convert, remove a background"
+metadata:
+  label: "Examples"
+---
+
 # 3D AI Studio — MCP workflow examples
 
 All examples use `studio3d_*` tools on the `uefn-ducky` MCP server.
