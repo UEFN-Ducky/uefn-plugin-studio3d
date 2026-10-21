@@ -6,6 +6,7 @@
   "description": "3D AI Studio API \u2014 text/image-to-3D, image generation, miniature flow, and mesh tools (Tripo, TRELLIS, Tencent, convert/repair/optimize). Optional import into a running Blender session.",
   "min_app_version": "1.0.0",
   "default_enabled": false,
+  "data_sharing": false,
   "secret_keys": [
     "3d_ai_studio_api_key"
   ],
