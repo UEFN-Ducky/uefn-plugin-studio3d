@@ -24,7 +24,10 @@ INTENT = r"\b(3daistudio|3d\s*ai\s*studio|tripo|trellis|miniature|studio3d)\b"
 
 
 def _api_key() -> str:
-    from backend.agent.secrets import get_key
+    try:
+        from backend.plugin_api import get_key
+    except ImportError:  # app older than backend.plugin_api
+        from backend.agent.secrets import get_key
 
     return (get_key(SECRET_KEY) or "").strip()
 
@@ -32,7 +35,10 @@ def _api_key() -> str:
 def encode_image(path: str) -> str:
     """Local image path → data URI. Host conduit when running in the EXE."""
     try:
-        from backend.util.http import encode_image as _encode_image
+        try:
+            from backend.plugin_api import encode_image as _encode_image
+        except ImportError:  # app older than backend.plugin_api
+            from backend.util.http import encode_image as _encode_image
 
         return _encode_image(path)
     except ImportError:
@@ -53,7 +59,10 @@ def encode_image(path: str) -> str:
 def resolve_image(image: str) -> str:
     """Pass through http(s)/data URIs; encode local paths."""
     try:
-        from backend.util.http import resolve_image as _resolve_image
+        try:
+            from backend.plugin_api import resolve_image as _resolve_image
+        except ImportError:  # app older than backend.plugin_api
+            from backend.util.http import resolve_image as _resolve_image
 
         return _resolve_image(image)
     except ImportError:
@@ -127,7 +136,10 @@ class Studio3dClient:
         self.timeout = timeout
 
     def _request(self, method: str, path: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
-        from backend.util.http import HttpError, http_json
+        try:
+            from backend.plugin_api import HttpError, http_json
+        except ImportError:  # app older than backend.plugin_api
+            from backend.util.http import HttpError, http_json
 
         url = f"{self.base_url}{path}"
         try:
@@ -173,7 +185,10 @@ class Studio3dClient:
         poll_interval: int = 10,
         max_attempts: int = 120,
     ) -> dict[str, Any]:
-        from backend.util.http import poll
+        try:
+            from backend.plugin_api import poll
+        except ImportError:  # app older than backend.plugin_api
+            from backend.util.http import poll
 
         try:
             return poll(
